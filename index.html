@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>js function</title>
+</head>
+<body>
+    
+    <script>
+        // Question 01?
+        var date = new Date();
+        function currentdate(){
+            return date;
+        }
+        document.writeln(currentdate());
+        document.writeln("<br><br>");
+
+        // Questin 02?
+        function greeting() {
+            var name = prompt("Enter your name:");
+            var lastName = prompt("Enter your last name:");
+            return "Hello " + name + " " + lastName + "!";
+
+        }
+        document.writeln(greeting());
+        document.writeln("<br><br>");
+
+        // Question 03?
+        function addNumbers(num1, num2) {
+            var num1 = +(prompt("Enter first number:"));
+            var num2 = +(prompt("Enter second number:"));
+            return num1 + num2;
+        }
+        document.writeln("Sum: " + addNumbers());
+        document.writeln("<br><br>");
+
+        // question 04?
+        
+        function sumofnumber(firstnumber,secondnumber,operator){
+            var  result;
+            if(operator==="+"){
+               result = firstnumber + secondnumber;
+            }
+            else if(operator==="-"){
+               result = firstnumber - secondnumber ;
+            }
+            else if(operator==="*"){
+               result = firstnumber * secondnumber ;
+            }
+            else if(operator==="/"){
+               result = firstnumber / secondnumber ;
+            }
+            else{
+                return "invalid oprator ";
+            }
+            return result;
+        }
+        var firstnumber = +prompt("enter the first value number ");
+        var secondnumber = +prompt("enter the second value number ");
+        var operator = prompt("enter the operator number ");
+        document.writeln("result "+sumofnumber(firstnumber,secondnumber,operator));
+        document.writeln("<br><br>");
+         
+        // Question 05?
+        function square(numbers) {
+        return numbers * numbers;
+        }
+        var result = square(5);
+       document.writeln("Square is: " + result);
+       document.writeln("<br><br>")
+
+    // //    Question 06?
+        function factorial(answer) {
+        var result = 1;
+        for (var i = answer; i >= 1; i--) {
+        result = result * i;
+        }
+        return result;
+     }
+        var answer = 5;
+        document.writeln("Factorial is: " + factorial(answer));
+        document.writeln("<br><br>")
+
+        // Question 07?
+        function counting(starting, ending) {
+   
+        for (var i = starting; i <= ending; i++) {
+        document.writeln(i + "<br>");
+        }
+    }
+        var starting = +prompt("plz enter the value for starting the counting  ");
+        var ending = +prompt("plz enter the value for ending the counting  ");
+        counting(starting, ending);
+        document.writeln("<br><br>");
+
+        // Question 08?
+        function angal() {
+        function Square(a) {
+        return a * a;
+       }
+        let base = parseFloat(prompt("Enter base:"));
+        let perpendicular = parseFloat(prompt("Enter perpendicular:"));
+        if (isNaN(base) || isNaN(perpendicular) || base <= 0 || perpendicular <= 0) {
+        console.log("Please enter valid positive numbers!");
+        return;
+     }
+        let hypotenuse = Math.sqrt(Square(base) + Square(perpendicular));
+        console.log("Hypotenuse: " + hypotenuse);}
+        angal();
+        document.writeln("<br><br>");
+
+        // Question 09?
+        function rectangleArea(width, height) {
+       return width * height;
+      } 
+        var areaByValues = rectangleArea(5, 10);
+        document.writeln("<h3>Arguments as Values</h3>");
+        document.writeln("Width: 5<br>");
+        document.writeln("Height: 10<br>");
+        document.writeln("Area: " + areaByValues + "<br><br>");
+
+        var w = 7;
+        var h = 4;
+        var areaByVariables = rectangleArea(w, h);
+
+        document.writeln("<h3>Arguments as Variables</h3>");
+        document.writeln("Width: " + w + "<br>");
+        document.writeln("Height: " + h + "<br>");
+        document.writeln("Area: " + areaByVariables);
+        document.writeln("<br><br>")
+
+       //question 10? 
+        function isPalindrome(str) {
+        str = str.toLowerCase().replace(/\s+/g, "");
+        var reversed = str.split("").reverse().join("");
+        if (str === reversed) {
+        document.writeln("It is a Palindrome");
+       }
+        else {
+        document.writeln("It is NOT a Palindrome");
+       }
+    }
+        var userInput = prompt("Enter a word");
+        isPalindrome(userInput);
+        document.writeln("<br><br>")
+
+        // Question 11?
+        function titleCase(str) {
+        var words = str.split(" ");  
+        var result = [];
+
+        for (var i = 0; i < words.length; i++) {
+        result.push(
+            words[i].charAt(0).toUpperCase() + words[i].slice(1)
+        );
+    }
+
+        return result.join(" ");
+    }
+        var text = prompt("Enter a sentence");
+        var output = titleCase(text);
+
+        document.writeln("Input: " + text + "<br>");
+        document.writeln("Output: " + output);
+        document.writeln("<br><br>")
+       
+        // Question 12?
+        function findLongestWord(str) {
+        var words = str.split(" ");
+        var longest = "";
+        for (var i = 0; i < words.length; i++) {
+        if (words[i].length > longest.length) {
+            longest = words[i];
+        }
+    }
+    return longest;
+    }
+       var text12 = pro;mpt("Enter a sentence");
+       var result12 = findLongestWord(text12);
+       document.writeln("Input: " + text12 + "<br>");
+       document.writeln("Longest word: " + result12);
+       document.writeln("<br><br>")
+    
+        // Question 13?
+
+        function countLetter(str, letter) {
+        let count = 0;
+        for (let i = 0; i < str.length; i++) {
+        if (str[i] === letter) {
+            count++;
+        }
+    }
+        return count;
+    }
+        let text13 = "javascript";
+        let char13 = "a"
+        let result13 = countLetter(text13, char13);
+        alert("Number of occurrences: " + result13);
+
+    // Question 14?
+        function calcCircumference(radius) {
+        let circumference = 2 * Math.PI * radius;
+        alert("The circumference is " + circumference.toFixed(2));
+      }
+      function calcArea(radius) {
+        let area = Math.PI * radius * radius;
+        alert("The area is " + area.toFixed(2));
+    }
+       let radius = 5;
+       calcCircumference(radius);
+       calcArea(radius);
+    </script>
+</body>
+</html>
